@@ -1,132 +1,124 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar</title>
-
+    <title>Daftar — Gravity Photography</title>
     @vite('resources/css/app.css')
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
     <style>
-        /* Memastikan html dan body mengambil 100% tinggi layar */
-        html, body {
-            height: 100%;
-            margin: 0;
-            padding: 0;
-        }
-        
-        body {
-            background: radial-gradient(circle at top right, #eef2ff, #f8fafc 40%, #f1f5f9 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            letter-spacing: -0.01em;
-            overflow-x: hidden;
-        }
-
-        /* Perbaikan Glow: Menggunakan absolute terhadap body agar tidak menggeser card */
-        .halo-bg {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .halo-bg::before {
-            content: "";
-            position: absolute;
-            top: 5%;
-            right: 5%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.1), transparent 70%);
-            filter: blur(80px);
-        }
-
-        .halo-bg::after {
-            content: "";
-            position: absolute;
-            bottom: 5%;
-            left: 5%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(199, 210, 254, 0.15), transparent 70%);
-            filter: blur(80px);
-        }
+        :root { --ink:#252525; --muted:#777777; --line:#E5E5E5; }
+        body { font-family:'Inter',sans-serif; color:var(--ink); background:#fff; }
+        .font-editorial { font-family:'Playfair Display',serif; }
+        .auth-input { width:100%; border:1px solid var(--line); background:#fff; padding:13px 16px; outline:none; transition:border-color .2s ease; }
+        .auth-input:focus { border-color:#252525; }
+        .auth-input.is-error { border-color:#B42318; }
+        .password-input { padding-right:48px; }
     </style>
 </head>
-
-<body class="antialiased p-6">
-
-    <div class="halo-bg"></div>
-
-    <div class="relative z-10 w-full max-w-[480px] p-10 bg-white/60 backdrop-blur-2xl rounded-[2.5rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] border border-white/60">
-
-         <div class="flex flex-col items-center mb-10">
-            <a href="{{ url('/') }}" class="flex flex-col items-center gap-1 group">
-                <div class="w-24 h-24 flex items-center justify-center transition-transform duration-500 group-hover:scale-110">
-                    <img src="{{ asset('logo.png') }}" alt="Logo" class="max-w-full max-h-full object-contain">
-                </div>
-
-                <div class="text-center">
-                    <h1 class="text-2xl font-black text-gray-900 tracking-tighter">
-                        Gravity <span class="text-indigo-600">Photography</span>
-                    </h1>
-                    <p class="mt-2 text-gray-400 text-xs font-bold uppercase tracking-[0.2em]">Sistem Reservasi</p>
-                </div>
-            </a>
-        </div>
-        <form method="POST" action="{{ route('register.store') }}" class="space-y-5">
-            @csrf
-
-            <div class="space-y-2">
-                <label class="block text-[11px] font-black text-gray-400 uppercase tracking-widest ml-1">Nama Lengkap</label>
-                <input type="text" name="name" required placeholder="Nama lengkap Anda"
-                       class="w-full px-5 py-3.5 rounded-2xl border border-gray-100 bg-white/50 backdrop-blur-sm
-                       shadow-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all duration-300 outline-none font-semibold text-gray-700 placeholder:text-gray-300">
-            </div>
-
-            <div class="space-y-2">
-                <label class="block text-[11px] font-black text-gray-400 uppercase tracking-widest ml-1">Nomor WhatsApp</label>
-                <input type="text" name="phone" required placeholder="0812xxxx"
-                       class="w-full px-5 py-3.5 rounded-2xl border border-gray-100 bg-white/50 backdrop-blur-sm
-                       shadow-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all duration-300 outline-none font-semibold text-gray-700 placeholder:text-gray-300">
-            </div>
-
-            <div class="space-y-2">
-                <label class="block text-[11px] font-black text-gray-400 uppercase tracking-widest ml-1">Alamat Email</label>
-                <input type="email" name="email" required placeholder="Masukkan email disini..."
-                       class="w-full px-5 py-3.5 rounded-2xl border border-gray-100 bg-white/50 backdrop-blur-sm
-                       shadow-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all duration-300 outline-none font-semibold text-gray-700 placeholder:text-gray-300">
-            </div>
-
-            <div class="space-y-2">
-                <label class="block text-[11px] font-black text-gray-400 uppercase tracking-widest ml-1">Kata Sandi</label>
-                <input type="password" name="password" required placeholder="Minimal 8 karakter"
-                       class="w-full px-5 py-3.5 rounded-2xl border border-gray-100 bg-white/50 backdrop-blur-sm
-                       shadow-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all duration-300 outline-none font-semibold text-gray-700 placeholder:text-gray-300">
-            </div>
-
-            <div class="pt-4">
-                <button type="submit"
-                        class="w-full py-4 rounded-2xl bg-gray-900 text-white font-black text-sm uppercase tracking-widest
-                        shadow-xl shadow-gray-200 hover:bg-black hover:shadow-2xl active:scale-[0.98] transition-all duration-300">
-                    Daftar Sekarang
-                </button>
-            </div>
-        </form>
-
-        <div class="mt-10 text-center">
-            <p class="text-xs font-bold text-gray-400 uppercase tracking-tight">
-                Sudah punya akun? 
-                <a href="{{ url('/login') }}" class="text-indigo-600 hover:text-indigo-800 ml-1 transition-colors">
-                    Masuk Di Sini
+<body class="min-h-screen">
+    <main class="grid min-h-screen lg:grid-cols-2">
+        <section class="relative hidden min-h-screen overflow-hidden lg:block">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=85&w=1600&auto=format&fit=crop" alt="Portrait fotografi Gravity Studio" class="absolute inset-0 h-full w-full object-cover">
+            <div class="absolute inset-0 bg-[#252525]/25"></div>
+            <div class="relative z-10 flex h-full flex-col justify-between p-12 text-white">
+                <a href="{{ url('/') }}" class="flex items-center gap-3" aria-label="Kembali ke beranda">
+                    <img src="{{ asset('logo.png') }}" alt="Gravity Studio" class="h-12 w-auto brightness-0 invert">
+                    <span class="text-sm font-semibold">Gravity Studio</span>
                 </a>
-            </p>
-        </div>
-    </div>
+                <div class="max-w-lg pb-8">
+                    <p class="mb-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/75">Gravity Photography</p>
+                    <h1 class="font-editorial text-[64px] leading-[1.02]">Capture<br>Your Moments</h1>
+                    <p class="mt-6 max-w-md text-[15px] leading-7 text-white/85">Bergabunglah bersama Gravity Studio dan abadikan momen berharga Anda.</p>
+                </div>
+            </div>
+        </section>
 
+        <section class="flex min-h-screen items-center px-5 py-10 sm:px-10 lg:px-16 xl:px-24">
+            <div class="mx-auto w-full max-w-[440px]">
+                <a href="{{ url('/') }}" class="mb-8 flex items-center gap-3 lg:hidden" aria-label="Kembali ke beranda">
+                    <img src="{{ asset('logo.png') }}" alt="Gravity Studio" class="h-11 w-auto">
+                    <span class="text-sm font-semibold">Gravity Studio</span>
+                </a>
+
+                <p class="mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#777777]">Membership</p>
+                <h2 class="font-editorial text-[44px] leading-tight text-[#252525] sm:text-[52px]">Create Account</h2>
+                <p class="mt-3 text-sm leading-6 text-[#777777]">Buat akun untuk melakukan reservasi dan melihat riwayat pemesanan.</p>
+
+                @if($errors->any())
+                    <div class="mt-6 border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-3">
+                        <p class="mb-1 text-xs font-semibold text-[#252525]">Periksa kembali data Anda</p>
+                        <ul class="space-y-1 text-xs text-[#B42318]">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('register.store') }}" class="mt-7 space-y-4">
+                    @csrf
+
+                    <div>
+                        <label for="name" class="mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#777777]">Nama Lengkap</label>
+                        <input id="name" type="text" name="name" value="{{ old('name') }}" required autocomplete="name" placeholder="Nama lengkap Anda" class="auth-input {{ $errors->has('name') ? 'is-error' : '' }}">
+                        @error('name')<p class="mt-2 text-xs text-[#B42318]">{{ $message }}</p>@enderror
+                    </div>
+
+                    <div>
+                        <label for="phone" class="mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#777777]">Nomor WhatsApp</label>
+                        <input id="phone" type="tel" name="phone" value="{{ old('phone') }}" required autocomplete="tel" placeholder="0812xxxx" class="auth-input {{ $errors->has('phone') ? 'is-error' : '' }}">
+                        @error('phone')<p class="mt-2 text-xs text-[#B42318]">{{ $message }}</p>@enderror
+                    </div>
+
+                    <div>
+                        <label for="email" class="mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#777777]">Email</label>
+                        <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="nama@email.com" class="auth-input {{ $errors->has('email') ? 'is-error' : '' }}">
+                        @error('email')<p class="mt-2 text-xs text-[#B42318]">{{ $message }}</p>@enderror
+                    </div>
+
+                    <div>
+                        <label for="password" class="mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#777777]">Password</label>
+                        <div class="relative">
+                            <input id="password" type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" class="auth-input password-input {{ $errors->has('password') ? 'is-error' : '' }}">
+                            <button type="button" data-password-toggle="password" class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-2 text-[11px] font-semibold text-[#777777]" aria-label="Tampilkan password">Tampilkan</button>
+                        </div>
+                        @error('password')<p class="mt-2 text-xs text-[#B42318]">{{ $message }}</p>@enderror
+                    </div>
+
+                    <button type="submit" data-submit-button class="mt-2 w-full bg-[#252525] px-6 py-4 text-[13px] font-semibold text-white transition hover:bg-[#111111]">
+                        Daftar Sekarang
+                    </button>
+                </form>
+
+                <p class="mt-7 text-center text-sm text-[#777777]">
+                    Sudah punya akun?
+                    <a href="{{ url('/login') }}" class="ml-1 font-semibold text-[#252525] underline underline-offset-4">Masuk Di Sini</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+        const input = document.getElementById(button.dataset.passwordToggle);
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        button.textContent = show ? 'Sembunyikan' : 'Tampilkan';
+        button.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+    });
+});
+
+document.querySelector('form')?.addEventListener('submit', function () {
+    const button = this.querySelector('[data-submit-button]');
+    if (button) {
+        button.disabled = true;
+        button.textContent = 'Memproses...';
+    }
+});
+    </script>
 </body>
 </html>

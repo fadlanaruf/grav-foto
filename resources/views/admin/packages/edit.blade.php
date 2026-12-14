@@ -7,8 +7,8 @@
     @vite('resources/css/app.css')
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
             letter-spacing: -0.01em;
         }
     </style>
@@ -44,7 +44,7 @@
                     </div>
                 @endif
 
-                <form action="{{ route('admin.packages.update', $package) }}" method="POST" class="space-y-6">
+                <form action="{{ route('admin.packages.update', $package) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
                     @csrf
                     @method('PUT')
 
@@ -67,10 +67,10 @@
                                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                                     <span class="text-gray-400 font-bold text-sm">Rp</span>
                                 </div>
-                                <input type="text" id="price_display" 
+                                <input type="text" id="price_display"
                                        class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all outline-none font-bold text-gray-900"
                                        placeholder="0">
-                                
+
                                 <input type="hidden" name="price" id="price_hidden" value="{{ old('price', $package->price) }}">
                             </div>
                             <p class="mt-2 text-[10px] text-gray-400 font-medium italic">* Maksimal 8 digit angka</p>
@@ -135,17 +135,44 @@
                         </select>
                     </div>
 
+                    <div class="pt-2">
+                        <label for="image" class="block text-sm font-bold text-gray-700 mb-2">Foto Paket</label>
+                        @if($package->image_path)
+                            <div class="mb-4 flex items-center gap-4 rounded-xl border border-gray-200 p-3">
+                                <img src="{{ asset('storage/'.$package->image_path) }}" alt="Foto {{ $package->name }}" class="h-24 w-24 rounded-lg object-cover">
+                                <div class="flex-1">
+                                    <p class="text-sm font-bold text-gray-700">Foto saat ini</p>
+                                    <p class="mt-1 text-xs text-gray-400">Unggah foto baru untuk mengganti foto ini.</p>
+                                </div>
+                                <button type="button" onclick="document.getElementById('delete-image-form').submit()" class="rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-600 hover:bg-red-50">Hapus</button>
+                            </div>
+                        @else
+                            <p class="mb-3 rounded-xl border border-dashed border-gray-200 bg-gray-50 px-4 py-3 text-xs text-gray-400">Paket ini belum memiliki foto.</p>
+                        @endif
+                        <input type="file" name="image" id="image" accept="image/jpeg,image/png,image/webp"
+                               class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-500 file:mr-4 file:border-0 file:bg-indigo-600 file:px-4 file:py-2 file:text-xs file:font-bold file:text-white">
+                        <p class="mt-2 text-[10px] font-medium text-gray-400">JPG, JPEG, PNG, atau WEBP · Maksimal 2 MB</p>
+                        <img id="package_image_preview" src="" alt="Pratinjau foto paket" class="mt-3 hidden h-48 w-full rounded-xl object-cover">
+                    </div>
+
                     <div class="flex gap-4 pt-4">
-                        <a href="{{ route('admin.packages.index') }}" 
+                        <a href="{{ route('admin.packages.index') }}"
                            class="flex-1 px-6 py-4 border border-gray-200 text-gray-500 rounded-xl hover:bg-gray-100 transition text-center font-bold">
                             Batal
                         </a>
-                        <button type="submit" 
+                        <button type="submit"
                                 class="flex-1 px-6 py-4 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition font-bold shadow-lg shadow-indigo-200/50">
                             Simpan Perubahan
                         </button>
                     </div>
                 </form>
+
+                @if($package->image_path)
+                <form id="delete-image-form" action="{{ route('admin.packages.image.destroy', $package) }}" method="POST" class="hidden">
+                    @csrf
+                    @method('DELETE')
+                </form>
+                @endif
             </div>
         </div>
     </div>
@@ -157,12 +184,12 @@
     function formatRupiah(angka) {
         // 1. Pastikan input adalah string dan ambil hanya angka saja
         let stringAngka = angka.toString().replace(/[^0-9]/g, '');
-        
+
         // 2. Limit 8 digit
         if (stringAngka.length > 8) {
             stringAngka = stringAngka.substring(0, 8);
         }
-        
+
         // Jika kosong, kembalikan string kosong
         if (stringAngka === '') return '';
 
@@ -183,10 +210,10 @@
     priceDisplay.addEventListener('input', function() {
         // Ambil nilai asli (tanpa titik)
         const rawValue = this.value.replace(/[^0-9]/g, '');
-        
+
         // Set ke tampilan (dengan titik)
         this.value = formatRupiah(rawValue);
-        
+
         // Set ke hidden input untuk database (hanya angka)
         priceHidden.value = rawValue.substring(0, 8);
     });
@@ -195,10 +222,10 @@
     window.addEventListener('DOMContentLoaded', () => {
         if (priceHidden.value) {
             // Hilangkan desimal .00 jika ada (dari format database decimal)
-            let cleanValue = priceHidden.value.split('.')[0]; 
+            let cleanValue = priceHidden.value.split('.')[0];
             // Bersihkan dari karakter non-angka
             cleanValue = cleanValue.replace(/[^0-9]/g, '');
-            
+
             priceDisplay.value = formatRupiah(cleanValue);
             priceHidden.value = cleanValue; // Update kembali hidden value agar bersih
         }
@@ -221,6 +248,43 @@
 
         categorySelect.addEventListener('change', toggleSubcategoryField);
         toggleSubcategoryField(); // Check on page load
+
+        // Image preview functionality
+        const packageImageInput = document.getElementById('image');
+        const packageImagePreview = document.getElementById('package_image_preview');
+        packageImageInput?.addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) {
+                packageImagePreview.classList.add('hidden');
+                packageImagePreview.removeAttribute('src');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                packageImagePreview.src = event.target.result;
+                packageImagePreview.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+    });
+
+    // Image preview functionality
+    const imageInput = document.getElementById('image');
+    const imagePreview = document.getElementById('package_image_preview');
+
+    imageInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imagePreview.src = e.target.result;
+                imagePreview.classList.remove('hidden');
+            }
+            reader.readAsDataURL(file);
+        } else {
+            imagePreview.src = '';
+            imagePreview.classList.add('hidden');
+        }
     });
 </script>
         </div>

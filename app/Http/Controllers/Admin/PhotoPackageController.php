@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\PhotoPackage;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PhotoPackageController extends Controller
 {
@@ -32,6 +33,7 @@ class PhotoPackageController extends Controller
             'is_active' => 'boolean',
             'location' => 'required|in:indoor,outdoor',
             'category' => 'required|string|in:corporate,ultah,dokumentasi,lamaran,martupol,personal,keluarga,maternity,wedding',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
 
         // Add subcategory validation for wedding
@@ -41,6 +43,12 @@ class PhotoPackageController extends Controller
 
         $validated = $request->validate($rules);
 
+        // Simpan foto ke storage
+        if ($request->hasFile('image')) {
+            $validated['image_path'] = $request->file('image')->store('package-photos', 'public');
+        }
+
+        unset($validated['image']);
         PhotoPackage::create($validated);
 
         return redirect()->route('admin.packages.index')
@@ -64,6 +72,7 @@ class PhotoPackageController extends Controller
             'is_active' => 'boolean',
             'location' => 'required|in:indoor,outdoor',
             'category' => 'required|string|in:corporate,ultah,dokumentasi,lamaran,martupol,personal,keluarga,maternity,wedding',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
 
         // Add subcategory validation for wedding
@@ -73,15 +82,45 @@ class PhotoPackageController extends Controller
 
         $validated = $request->validate($rules);
 
-        $package->update($validated);
+        if ($request->hasFile('image')) {
+            $oldImage = $package->image_path;
+            $newImage = $request->file('image')->store('package-photos', 'public');
+
+            $validated['image_path'] = $newImage;
+            unset($validated['image']);
+
+            $package->update($validated);
+
+            if ($oldImage) {
+                Storage::disk('public')->delete($oldImage);
+            }
+        } else {
+            unset($validated['image']);
+            $package->update($validated);
+        }
 
         return redirect()->route('admin.packages.index')
             ->with('success', 'Paket foto berhasil diperbarui.');
     }
 
-    // Hapus paket foto dari database
+    public function deleteImage(PhotoPackage $package)
+    {
+        if ($package->image_path) {
+            Storage::disk('public')->delete($package->image_path);
+            $package->update(['image_path' => null]);
+        }
+
+        return redirect()->route('admin.packages.edit', $package)
+            ->with('success', 'Foto paket berhasil dihapus.');
+    }
+
+    // Hapus paket foto di database
     public function destroy(PhotoPackage $package)
     {
+        if ($package->image_path) {
+            Storage::disk('public')->delete($package->image_path);
+        }
+
         $package->delete();
 
         return redirect()->route('admin.packages.index')

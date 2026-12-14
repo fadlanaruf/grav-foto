@@ -3,156 +3,158 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paket Foto - Gravity Photography</title>
+    <title>Paket Foto — Gravity Photography</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        :root { --ink:#252525; --muted:#777777; --line:#E5E5E5; }
+        html { scroll-behavior:smooth; }
+        body { font-family:'Inter',sans-serif; color:var(--ink); background:#fff; }
+        .font-editorial { font-family:'Playfair Display',serif; }
+        .package-card .package-image { transition:transform .55s ease; }
+        .package-card:hover .package-image { transform:scale(1.025); }
+        .category-tab { border-bottom:1px solid transparent; }
+        .category-tab.active { border-color:#252525; color:#252525; }
+        .filter-scroll { scrollbar-width:none; }
+        .filter-scroll::-webkit-scrollbar { display:none; }
     </style>
 </head>
-<body class="bg-white text-gray-900">
+<body>
 
 @include('partials.header')
 
-<section class="pt-32 pb-16 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center mb-16">
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight" style="font-family: 'Rock Salt', cursive;">Paket Foto Kami</h1>
-            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Berbagai paket foto yang disesuaikan dengan kebutuhan Anda. Pilih paket yang sesuai untuk mendapatkan pengalaman fotografi terbaik.</p>
-        </div>
-
-        @if($packages->isEmpty())
-            <div class="text-center py-20">
-                <div class="bg-gray-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg class="w-10 h-10 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
+<main>
+    <header class="pt-[76px]">
+        <div class="mx-auto max-w-7xl px-5 pb-16 pt-20 md:pb-20 md:pt-24 lg:px-8">
+            <div class="grid items-end gap-10 md:grid-cols-[1.25fr_0.75fr]">
+                <div>
+                    <p class="mb-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#777777]">Photography Collection</p>
+                    <h1 class="font-editorial max-w-3xl text-[48px] leading-[1.02] tracking-[-0.025em] text-[#252525] sm:text-[58px] lg:text-[72px]">
+                        Find the Perfect<br>Package
+                    </h1>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900">Belum ada paket tersedia</h3>
-                <p class="text-gray-500 mt-1">Mohon kembali lagi nanti untuk melihat paket foto terbaru kami.</p>
+                <p class="max-w-md pb-2 text-[15px] leading-7 text-[#777777] md:justify-self-end">
+                    Setiap momen memiliki cerita. Temukan layanan fotografi yang tepat untuk mengabadikan cerita Anda bersama Gravity Studio.
+                </p>
             </div>
-        @else
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                @foreach($packages as $package)
-                    <div class="bg-white rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 overflow-hidden group">
-                        <div class="p-8">
-                            <div class="flex justify-between items-start mb-6">
-                                <div class="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all">
-                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                                    </svg>
-                                </div>
-                                <span class="inline-block px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-xs font-bold uppercase tracking-wider">
-                                    @switch($package->category)
-                                        @case('corporate')
-                                            Corporate
-                                            @break
-                                        @case('ultah')
-                                            Ulang Tahun
-                                            @break
-                                        @case('dokumentasi')
-                                            Dokumentasi
-                                            @break
-                                        @case('lamaran')
-                                            Lamaran
-                                            @break
-                                        @case('martupol')
-                                            Martupol
-                                            @break
-                                        @case('personal')
-                                            Personal
-                                            @break
-                                        @case('keluarga')
-                                            Keluarga
-                                            @break
-                                        @case('maternity')
-                                            Maternity
-                                            @break
-                                        @case('prewedding')
-                                            Pre-Wedding
-                                            @break
-                                        @default
-                                            {{ $package->category ?? 'General' }}
-                                    @endswitch
-                                </span>
-                            </div>
+        </div>
+    </header>
 
-                            <h3 class="text-2xl font-bold mb-3">{{ $package->name }}</h3>
-                            <p class="text-gray-600 mb-6 leading-relaxed">{!! nl2br(e($package->description)) !!}</p>
+    <section class="border-y border-[#E5E5E5]">
+        <div class="filter-scroll mx-auto flex max-w-7xl items-center gap-8 overflow-x-auto px-5 lg:px-8" role="navigation" aria-label="Filter kategori paket">
+            <button type="button" data-filter="all" class="category-tab active shrink-0 py-5 text-[13px] font-semibold text-[#777777]">Semua Paket</button>
+            <button type="button" data-filter="keluarga" class="category-tab shrink-0 py-5 text-[13px] font-medium text-[#777777]">Keluarga</button>
+            <button type="button" data-filter="model" class="category-tab shrink-0 py-5 text-[13px] font-medium text-[#777777]">Model</button>
+            <button type="button" data-filter="prewedding" class="category-tab shrink-0 py-5 text-[13px] font-medium text-[#777777]">Prewedding</button>
+            <button type="button" data-filter="wedding" class="category-tab shrink-0 py-5 text-[13px] font-medium text-[#777777]">Wedding</button>
+        </div>
+    </section>
 
-                            <div class="space-y-4 mb-6">
-                                <div class="flex items-center text-sm text-gray-500">
-                                    <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    Durasi: {{ $package->duration_minutes }} menit
-                                </div>
-                                <div class="flex items-center text-sm text-gray-500">
-                                    <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                                    </svg>
-                                    Lokasi: @if($package->location == 'indoor') Indoor @else Outdoor @endif
-                                </div>
-                            </div>
+    <section class="py-16 md:py-20">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+            @if($packages->isEmpty())
+                <div class="border border-[#E5E5E5] py-24 text-center">
+                    <p class="mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#777777]">No Packages</p>
+                    <h2 class="font-editorial text-3xl">Belum ada paket tersedia</h2>
+                    <p class="mt-3 text-sm text-[#777777]">Mohon kembali lagi nanti untuk melihat paket foto terbaru kami.</p>
+                </div>
+            @else
+                <div id="package-grid" class="grid gap-x-5 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
+                    @foreach($packages as $package)
+                        @php
+                            $category = strtolower($package->category ?? $package->name);
+                            $categoryKey = str_contains($category, 'keluarga') ? 'keluarga'
+                                : (str_contains($category, 'model') || str_contains($category, 'personal') ? 'model'
+                                : (str_contains($category, 'pre') ? 'prewedding'
+                                : (str_contains($category, 'wedding') ? 'wedding' : $category)));
+                            $nameKey = strtolower($package->name);
+                            $image = filled($package->image_path) ? asset('storage/'.$package->image_path) : null;
+                            $categoryLabel = match($categoryKey) {
+                                'keluarga' => 'Keluarga',
+                                'model' => 'Model',
+                                'prewedding' => 'Prewedding',
+                                'wedding' => 'Wedding',
+                                default => $package->category ? ucfirst($package->category) : 'Photography',
+                            };
+                        @endphp
 
-                            <div class="flex items-center justify-between pt-6 border-t border-gray-100">
-                                <div>
-                                    <p class="text-2xl font-extrabold text-indigo-600">Rp {{ number_format($package->price, 0, ',', '.') }}</p>
+                        <article class="package-card" data-category="{{ $categoryKey }}">
+                            @if($image)
+                                <div class="mb-5 aspect-4/5 overflow-hidden bg-[#F5F5F5]">
+                                    <img src="{{ $image }}" alt="Paket {{ $package->name }} Gravity Studio" class="package-image h-full w-full object-cover">
                                 </div>
-                                <button onclick="handleReservation({{ $package->id }})"
-                                        class="px-6 py-3 bg-indigo-600 text-white rounded-2xl font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200 active:scale-95">
-                                    Pesan Sekarang
+                            @endif
+
+                            <div class="border-t border-[#252525] pt-5">
+                                <div class="mb-4 flex items-start justify-between gap-4">
+                                    <div>
+                                        <p class="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#777777]">{{ $categoryLabel }}</p>
+                                        <h2 class="font-editorial text-[28px] leading-tight">{{ $package->name }}</h2>
+                                    </div>
+                                    <p class="shrink-0 pt-5 text-[15px] font-semibold">Rp {{ number_format($package->price, 0, ',', '.') }}</p>
+                                </div>
+
+                                @if($package->description)
+                                    <p class="mb-5 min-h-[72px] text-[13px] leading-6 text-[#777777]">{{ Str::limit(strip_tags($package->description), 118) }}</p>
+                                @endif
+
+                                <div class="mb-5 flex flex-wrap gap-x-5 gap-y-2 border-y border-[#E5E5E5] py-3 text-[12px] text-[#777777]">
+                                    <span>{{ $package->duration_minutes }} menit</span>
+                                    <span>{{ $package->location === 'indoor' ? 'Indoor' : 'Outdoor' }}</span>
+                                </div>
+
+                                <button type="button" onclick="handleReservation({{ $package->id }})" class="flex w-full items-center justify-between border-b border-[#252525] pb-2 text-[13px] font-semibold">
+                                    Reservasi Paket
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="1.5" d="M5 12h14M13 6l6 6-6 6"/></svg>
                                 </button>
                             </div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        @endif
-    </div>
-</section>
+                        </article>
+                    @endforeach
+                </div>
 
-<section class="max-w-7xl mx-auto px-6 py-12">
-    <div class="bg-indigo-600 rounded-[40px] p-12 text-center text-white relative overflow-hidden">
-        <div class="relative z-10">
-            <h2 class="text-4xl font-extrabold mb-4">Siap Memulai Sesi Foto?</h2>
-            <p class="opacity-80 mb-8 max-w-xl mx-auto">Reservasi sekarang dan dapatkan diskon 20% untuk pemesanan pertama Anda melalui website.</p>
-            <div class="flex justify-center gap-4">
-                <button onclick="handleReservation()" class="bg-white text-indigo-600 px-8 py-4 rounded-2xl font-bold hover:bg-gray-100 transition">Reservasi Sekarang</button>
-                <button class="bg-indigo-500 text-white px-8 py-4 rounded-2xl font-bold border border-white/20 hover:bg-indigo-400 transition">Hubungi Kami</button>
-            </div>
+                <p id="empty-filter" class="hidden border border-[#E5E5E5] py-16 text-center text-sm text-[#777777]">Belum ada paket pada kategori ini.</p>
+            @endif
         </div>
-        <div class="absolute -top-24 -right-24 w-64 h-64 bg-white/10 rounded-full"></div>
-    </div>
-</section>
+    </section>
+
+    <section class="bg-[#252525] text-white">
+        <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 py-16 md:flex-row md:items-center lg:px-8">
+            <div>
+                <p class="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#BBBBBB]">Reservasi Studio</p>
+                <h2 class="font-editorial text-[42px] leading-tight sm:text-[52px]">Siap Memulai Sesi Foto?</h2>
+                <p class="mt-4 text-sm text-[#BBBBBB]">Reservasi sekarang dan dapatkan foto pertama Anda.</p>
+            </div>
+            <button type="button" onclick="handleReservation()" class="shrink-0 bg-white px-7 py-4 text-[13px] font-semibold text-[#252525] transition hover:bg-[#F5F5F5]">Reservasi Sekarang</button>
+        </div>
+    </section>
+</main>
 
 <script>
-    function handleReservation(packageId = null) {
-        // Show loading state
-        const button = event.target.closest('button');
-        if (button) {
-            const originalText = button.innerHTML;
-            button.disabled = true;
-            button.innerHTML = `
-                <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Memproses...
-            `;
-        }
-        
-        const url = packageId
-            ? '{{ route("reservations.create") }}?photo_package_id=' + packageId
-            : '{{ route("reservations.create") }}';
+function handleReservation(packageId = null) {
+    const url = packageId
+        ? '{{ route("reservations.create") }}?photo_package_id=' + encodeURIComponent(packageId)
+        : '{{ route("reservations.create") }}';
+    window.location.href = url;
+}
 
-        // Add small delay for better UX
-        setTimeout(() => {
-            window.location.href = url;
-        }, 300);
-    }
+document.querySelectorAll('[data-filter]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+        const filter = tab.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach((item) => item.classList.remove('active'));
+        tab.classList.add('active');
+
+        let visibleCount = 0;
+        document.querySelectorAll('.package-card').forEach((card) => {
+            const matches = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('hidden', !matches);
+            if (matches) visibleCount++;
+        });
+
+        document.getElementById('empty-filter')?.classList.toggle('hidden', visibleCount !== 0);
+    });
+});
 </script>
 
 </body>

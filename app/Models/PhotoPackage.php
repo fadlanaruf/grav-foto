@@ -18,6 +18,7 @@ class PhotoPackage extends Model
         'location',
         'category',
         'subcategory',
+        'image_path',
     ];
 
     protected $casts = [

@@ -32,7 +32,13 @@ Route::get('/galeri', function () {
 
 Route::get('/', function () {
     $packages = \App\Models\PhotoPackage::where('is_active', true)->orderBy('name')->take(4)->get();
-    return view('welcome', compact('packages'));
+    $albums = Album::where('is_public', true)
+        ->with('photos')
+        ->orderBy('created_at', 'desc')
+        ->take(5)
+        ->get();
+
+    return view('welcome', compact('packages', 'albums'));
 })->name('dashboard');
 
 Route::get('/paket', function () {
@@ -72,26 +78,28 @@ Route::prefix('admin')->name('admin.')->group(function () {
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    
+
     // Photo Packages
     Route::resource('packages', PhotoPackageController::class);
-    
+    Route::delete('packages/{package}/image', [PhotoPackageController::class, 'deleteImage'])->name('packages.image.destroy');
+
     // Reservation Statuses
     Route::resource('statuses', ReservationStatusController::class)->except(['show']);
-    
+
     // Reservations Management
     Route::get('/reservations', [AdminReservationController::class, 'index'])->name('reservations.index');
     Route::get('/reservations/{reservation}', [AdminReservationController::class, 'show'])->name('reservations.show');
     Route::post('/reservations/{reservation}/approve', [AdminReservationController::class, 'approve'])->name('reservations.approve');
     Route::post('/reservations/{reservation}/status', [AdminReservationController::class, 'updateStatus'])->name('reservations.updateStatus');
     Route::post('/reservations/{reservation}/payment', [AdminReservationController::class, 'updatePayment'])->name('reservations.updatePayment');
+    Route::post('/reservations/{reservation}/schedule', [AdminReservationController::class, 'updateSchedule'])->name('reservations.updateSchedule');
     Route::post('/reservations/{reservation}/notes', [AdminReservationController::class, 'updateNotes'])->name('reservations.updateNotes');
     Route::delete('/reservations/{reservation}', [AdminReservationController::class, 'destroy'])->name('reservations.destroy');
-    
+
     // Albums
     Route::resource('albums', AlbumController::class);
     Route::delete('albums/{album}/photos/{photo}', [AlbumController::class, 'destroyPhoto'])->name('albums.photos.destroy');
-    
+
     // Users Management
     Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
 });

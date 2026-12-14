@@ -29,13 +29,41 @@ class ReservationController extends Controller
             return redirect()->route('login');
         }
 
-        $packages = PhotoPackage::where('is_active', true)->get();
+        $packages = PhotoPackage::where('is_active', true)
+            ->orderBy('name')
+            ->get();
+
+        $databaseCategories = $packages
+            ->pluck('category')
+            ->filter(fn ($category) => filled(trim((string) $category)))
+            ->map(fn ($category) => mb_strtolower(trim($category)))
+            ->unique()
+            ->values();
+
+        $supportedCategories = collect([
+            'corporate',
+            'ultah',
+            'dokumentasi',
+            'lamaran',
+            'martupol',
+            'personal',
+            'keluarga',
+            'maternity',
+            'wedding',
+        ]);
+
+        $packageCategories = $supportedCategories
+            ->merge($databaseCategories)
+            ->unique()
+            ->sortBy(fn ($category) => mb_strtolower($category))
+            ->values();
 
         $paymentMethods = [
             'bank_transfer' => 'Transfer Bank BNI (No. Rek: 1134620469)',
             'cash' => 'Tunai',
         ];
-        return view('reservations.create', compact('packages', 'paymentMethods'));
+
+        return view('reservations.create', compact('packages', 'packageCategories', 'paymentMethods'));
     }
 
     // Store reservasi
@@ -73,7 +101,7 @@ class ReservationController extends Controller
 
         // Ambil package
         $package = PhotoPackage::findOrFail($validated['photo_package_id']);
-        
+
         // Ambil status pertama (Menunggu Difoto)
         $firstStatus = ReservationStatus::orderBy('order')->first();
 
@@ -117,7 +145,7 @@ class ReservationController extends Controller
         }
 
         $reservation->load(['photoPackage', 'reservationStatus', 'approver']);
-        
+
         return view('reservations.show', compact('reservation'));
     }
 

@@ -7,8 +7,8 @@
     @vite('resources/css/app.css')
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
             letter-spacing: -0.01em;
         }
         /* Animasi sederhana untuk sub-kategori */
@@ -26,7 +26,7 @@
         @include('admin.partials.header')
 
         <div class="container mx-auto px-6 py-12 max-w-3xl">
-        
+
         <div class="mb-10">
             <a href="{{ route('admin.packages.index') }}" class="inline-flex items-center text-sm font-bold text-indigo-600 hover:text-indigo-700 transition-all group">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 transform group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -38,7 +38,7 @@
 
         <div class="bg-white rounded-[2.5rem] border border-gray-100 shadow-sm p-8 md:p-12 relative overflow-hidden">
             <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-full -mr-16 -mt-16 opacity-50"></div>
-            
+
             <div class="relative">
                 <h1 class="text-3xl font-black tracking-tight text-gray-900 mb-2">Tambah <span class="text-indigo-600">Paket Baru</span></h1>
                 <p class="text-sm text-gray-400 font-medium mb-10">Definisikan layanan fotografi baru untuk pelanggan Anda.</p>
@@ -59,7 +59,7 @@
                     </div>
                 @endif
 
-                <form action="{{ route('admin.packages.store') }}" method="POST" class="space-y-8">
+                <form action="{{ route('admin.packages.store') }}" method="POST" enctype="multipart/form-data" class="space-y-8">
                     @csrf
 
                     <div class="space-y-2">
@@ -166,12 +166,21 @@
                         </div>
                     </div>
 
+                    <div class="space-y-2">
+                        <label for="image" class="text-[11px] font-black text-gray-400 uppercase tracking-widest ml-1">Foto Paket (Opsional)</label>
+                        <div class="relative border border-dashed border-gray-200 rounded-2xl p-5 bg-gray-50">
+                            <input type="file" name="image" id="image" accept="image/jpeg,image/png,image/webp" class="block w-full text-sm text-gray-500 file:mr-4 file:border-0 file:bg-indigo-600 file:px-4 file:py-2 file:text-xs file:font-bold file:text-white hover:file:bg-indigo-700">
+                            <p class="mt-3 text-xs text-gray-400">JPG, JPEG, PNG, atau WEBP · Maksimal 2 MB</p>
+                        </div>
+                        <img id="package_image_preview" src="" alt="Pratinjau foto paket" class="mt-3 hidden h-48 w-full rounded-2xl object-cover">
+                    </div>
+
                     <div class="flex flex-col sm:flex-row gap-4 pt-6">
-                        <a href="{{ route('admin.packages.index') }}" 
+                        <a href="{{ route('admin.packages.index') }}"
                            class="flex-1 px-8 py-4 border border-gray-100 text-gray-400 rounded-2xl hover:bg-gray-50 transition-all text-center font-bold text-sm active:scale-95">
                             Batal
                         </a>
-                        <button type="submit" 
+                        <button type="submit"
                                 class="flex-2 px-8 py-4 bg-indigo-600 text-white rounded-2xl hover:bg-indigo-700 transition-all font-black text-sm shadow-xl shadow-indigo-100 active:scale-95 uppercase tracking-widest">
                             Simpan Paket Layanan
                         </button>
@@ -236,6 +245,25 @@
                 priceDisplay.value = formatRupiah(initial);
                 priceReal.value = initial;
             }
+
+            // 3. LOGIKA PREVIEW GAMBAR
+            const imageInput = document.getElementById('image');
+            const imagePreview = document.getElementById('package_image_preview');
+
+            imageInput?.addEventListener('change', function () {
+                const file = this.files[0];
+                if (!file) {
+                    imagePreview.classList.add('hidden');
+                    imagePreview.removeAttribute('src');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    imagePreview.src = event.target.result;
+                    imagePreview.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            });
         });
     </script>
     </div>

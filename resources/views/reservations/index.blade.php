@@ -1,133 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Riwayat Reservasi - Gravity Studio</title>
+    <title>Riwayat Reservasi — Gravity Photography</title>
     @vite('resources/css/app.css')
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
     <style>
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            letter-spacing: -0.01em;
-        }
+        :root { --ink:#252525; --muted:#777777; --line:#E5E5E5; --soft:#F5F5F5; }
+        body { font-family:'Inter',sans-serif; color:var(--ink); background:#fff; }
+        .font-editorial { font-family:'Playfair Display',serif; }
     </style>
 </head>
-<body class="bg-[#F8FAFC] text-[#1E293B]">
+<body>
     @include('partials.header')
-    <div class="min-h-screen pt-24 px-4 md:px-8">
-        <div class="max-w-5xl mx-auto">
-            
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-                <div>
-                    <h1 class="text-4xl font-black tracking-tight text-gray-900">Riwayat <span class="text-indigo-600">Reservasi</span></h1>
-                    <p class="text-gray-500 mt-2 font-medium">Pantau status dan detail pemesanan sesi foto Anda.</p>
+
+    <main class="min-h-screen bg-[#F5F5F5] pt-[76px]">
+        <div class="mx-auto max-w-[1180px] px-5 py-10 lg:px-8 lg:py-16">
+            <header class="mb-9 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                <div class="max-w-2xl">
+                    <p class="mb-4 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#777777]">Member Area</p>
+                    <h1 class="font-editorial text-[46px] leading-[1.05] tracking-[-0.02em] sm:text-[58px]">Riwayat Reservasi</h1>
+                    <p class="mt-4 max-w-xl text-sm leading-7 text-[#777777]">Pantau paket, jadwal, pembayaran, dan status pemesanan sesi foto Anda.</p>
                 </div>
-                <a href="{{ route('reservations.create') }}" 
-                   class="inline-flex items-center px-6 py-3.5 bg-indigo-600 text-white rounded-2xl hover:bg-indigo-700 transition-all font-bold shadow-lg shadow-indigo-100 active:scale-95">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
-                    </svg>
+                <a href="{{ route('reservations.create') }}" class="inline-flex min-h-12 items-center justify-center gap-3 bg-[#252525] px-6 text-[13px] font-semibold text-white transition hover:bg-[#111111]">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 5v14M5 12h14"/></svg>
                     Booking Sesi Baru
                 </a>
-            </div>
+            </header>
 
             @if(session('success'))
-                <div class="flex items-center p-4 mb-8 bg-emerald-50 border border-emerald-100 text-emerald-700 rounded-2xl animate-fade-in-down">
-                    <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                    </svg>
-                    <span class="font-bold text-sm">{{ session('success') }}</span>
+                <div class="mb-6 border border-[#E5E5E5] bg-white px-5 py-4 text-sm text-[#252525]">
+                    {{ session('success') }}
                 </div>
             @endif
 
             @if($reservations->isEmpty())
-                <div class="bg-white rounded-[2.5rem] border border-gray-100 shadow-sm p-16 text-center">
-                    <div class="w-24 h-24 bg-indigo-50 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-indigo-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                        </svg>
+                <section class="border border-[#E5E5E5] bg-white px-6 py-16 text-center md:px-10">
+                    <div class="mx-auto flex h-16 w-16 items-center justify-center border border-[#E5E5E5] bg-[#F5F5F5]">
+                        <svg class="h-7 w-7 text-[#777777]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2zm-2-9h18"/></svg>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900">Belum ada reservasi</h3>
-                    <p class="text-gray-400 mt-2 font-medium max-w-xs mx-auto text-sm leading-relaxed">Sepertinya Anda belum memesan sesi foto. Mulai abadikan momen Anda sekarang!</p>
-                    <a href="{{ route('reservations.create') }}" 
-                       class="inline-block mt-8 px-8 py-3 bg-gray-900 text-white rounded-xl hover:bg-black transition-all font-bold text-sm shadow-xl shadow-gray-100 active:scale-95">
-                        Buat Reservasi Pertama
-                    </a>
-                </div>
+                    <h2 class="mt-6 text-xl font-semibold">Belum ada reservasi</h2>
+                    <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#777777]">Anda belum memiliki riwayat pemesanan sesi foto. Buat reservasi pertama Anda untuk memulai.</p>
+                    <a href="{{ route('reservations.create') }}" class="mt-7 inline-flex min-h-12 items-center justify-center bg-[#252525] px-7 text-[13px] font-semibold text-white transition hover:bg-[#111111]">Buat Reservasi Pertama</a>
+                </section>
             @else
-                <div class="grid grid-cols-1 gap-6">
+                <div class="space-y-4">
                     @foreach($reservations as $reservation)
-                        <div class="group bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 p-8">
-                            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                                
-                                <div class="flex-1">
-                                    <div class="flex flex-wrap items-center gap-3 mb-6">
-                                        <span class="font-mono text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-lg border border-indigo-100">
-                                            {{ $reservation->reservation_code }}
-                                        </span>
-                                        <span class="inline-flex items-center pl-1 pr-4 py-1.5 bg-{{ $reservation->reservationStatus->color }}-50 text-{{ $reservation->reservationStatus->color }}-600 rounded-full text-[10px] font-black uppercase tracking-widest border border-{{ $reservation->reservationStatus->color }}-100">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-{{ $reservation->reservationStatus->color }}-500 mr-2"></span>
-                                            {{ $reservation->reservationStatus->name }}
-                                        </span>
-                                        <span class="px-4 py-1.5 {{ $reservation->payment_status == 'paid' ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-amber-50 text-amber-600 border-amber-100' }} border rounded-full text-[10px] font-black uppercase tracking-widest">
-                                            {{ $reservation->payment_status }}
-                                        </span>
-                                    </div>
+                        @php
+                            $paymentLabel = match($reservation->payment_status) {
+                                'paid' => 'Lunas',
+                                'cancelled' => 'Dibatalkan',
+                                default => 'Menunggu',
+                            };
+                            $locationLabel = $reservation->address
+                                ? ($reservation->photoPackage->location === 'outdoor' ? 'Outdoor' : 'Indoor / Lokasi')
+                                : (($reservation->is_studio === true || $reservation->is_studio === 1) ? 'Indoor — Studio' : ($reservation->photoPackage->location ? ucfirst($reservation->photoPackage->location) : 'Lokasi belum ditentukan'));
+                        @endphp
 
-                                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                                        <div class="space-y-1">
-                                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Paket Layanan</p>
-                                            <p class="text-sm font-bold text-gray-900">{{ $reservation->photoPackage->name }}</p>
+                        <article class="border border-[#E5E5E5] bg-white">
+                            <div class="flex flex-col gap-5 border-b border-[#E5E5E5] px-5 py-5 md:flex-row md:items-center md:justify-between md:px-7">
+                                <div>
+                                    <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#777777]">Kode Reservasi</p>
+                                    <p class="mt-1 font-mono text-sm font-semibold text-[#252525]">{{ $reservation->reservation_code }}</p>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="inline-flex min-h-8 items-center border border-[#E5E5E5] bg-[#F5F5F5] px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#252525]">
+                                        {{ $reservation->reservationStatus->name }}
+                                    </span>
+                                    <span class="inline-flex min-h-8 items-center border border-[#E5E5E5] px-3 text-[10px] font-semibold uppercase tracking-[0.12em] {{ $reservation->payment_status === 'paid' ? 'bg-[#252525] text-white' : 'bg-white text-[#777777]' }}">
+                                        {{ $paymentLabel }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="grid gap-7 px-5 py-6 md:px-7 lg:grid-cols-[minmax(0,1fr)_220px]">
+                                <div>
+                                    <div class="mb-6">
+                                        <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#777777]">Paket Layanan</p>
+                                        <div class="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                                            <h2 class="font-editorial text-[28px] leading-tight">{{ $reservation->photoPackage->name }}</h2>
                                             @if($reservation->photoPackage->category)
-                                                <p class="text-xs font-medium text-indigo-600 uppercase tracking-wide">{{ $reservation->photoPackage->category }}</p>
+                                                <span class="text-xs font-semibold uppercase tracking-[0.12em] text-[#777777]">{{ $reservation->photoPackage->category }}</span>
                                             @endif
                                         </div>
-                                        <div class="space-y-1">
-                                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Atas Nama</p>
-                                            <p class="text-sm font-bold text-gray-900">{{ $reservation->name }}</p>
-                                        </div>
-                                        <div class="space-y-1">
-                                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Jadwal Sesi</p>
-                                            <div class="flex items-center gap-1.5 text-sm font-bold text-gray-900">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                                </svg>
-                                                {{ $reservation->photo_date->format('d M Y') }}
-                                            </div>
-                                        </div>
-                                        <div class="space-y-1">
-                                            <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Jumlah Orang</p>
-                                            <p class="text-sm font-bold text-gray-900">{{ $reservation->number_of_people }} Orang</p>
-                                        </div>
                                     </div>
+
+                                    <dl class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                                        <div>
+                                            <dt class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#777777]">Tanggal & Jam</dt>
+                                            <dd class="mt-2 text-sm font-semibold">{{ $reservation->photo_date->format('d M Y') }}</dd>
+                                            <dd class="mt-1 text-xs text-[#777777]">{{ date('H:i', strtotime($reservation->photo_time)) }} WIB</dd>
+                                        </div>
+                                        <div>
+                                            <dt class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#777777]">Lokasi Sesi</dt>
+                                            <dd class="mt-2 text-sm font-semibold">{{ $locationLabel }}</dd>
+                                            @if($reservation->address)
+                                                <dd class="mt-1 line-clamp-2 text-xs leading-5 text-[#777777]">{{ $reservation->address }}</dd>
+                                            @endif
+                                        </div>
+                                        <div>
+                                            <dt class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#777777]">Peserta</dt>
+                                            <dd class="mt-2 text-sm font-semibold">{{ $reservation->number_of_people }} Orang</dd>
+                                            <dd class="mt-1 text-xs text-[#777777]">Atas nama {{ $reservation->name }}</dd>
+                                        </div>
+                                    </dl>
                                 </div>
 
-                                <div class="flex items-center justify-end border-t lg:border-t-0 lg:border-l border-gray-50 pt-6 lg:pt-0 lg:pl-8">
-                                    <a href="{{ route('reservations.show', $reservation) }}" 
-                                       class="w-full lg:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-gray-900 text-white rounded-2xl hover:bg-black transition-all font-bold text-sm shadow-lg active:scale-95 group/btn">
+                                <div class="flex flex-col justify-between border-t border-[#E5E5E5] pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                                    <div>
+                                        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#777777]">Total Pembayaran</p>
+                                        <p class="mt-2 text-[22px] font-semibold">Rp {{ number_format($reservation->payment_amount, 0, ',', '.') }}</p>
+                                        <p class="mt-2 text-xs text-[#777777]">{{ $reservation->payment_type === 'dp' ? 'DP (Down Payment)' : 'Lunas' }}</p>
+                                    </div>
+                                    <a href="{{ route('reservations.show', $reservation) }}" class="mt-6 inline-flex min-h-12 items-center justify-between border border-[#252525] px-4 text-[13px] font-semibold transition hover:bg-[#252525] hover:text-white">
                                         Lihat Detail
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-2 transform group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                                        </svg>
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14m-5-5l5 5-5 5"/></svg>
                                     </a>
                                 </div>
-
                             </div>
-                        </div>
+                        </article>
                     @endforeach
                 </div>
             @endif
 
-            <div class="mt-12 text-center">
-                <a href="{{ route('dashboard') }}" class="inline-flex items-center text-sm font-bold text-gray-400 hover:text-indigo-600 transition-colors group">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 transform group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
-                    </svg>
+            <div class="mt-10 text-center">
+                <a href="{{ route('dashboard') }}" class="inline-flex items-center gap-2 text-[13px] font-semibold text-[#777777] transition hover:text-[#252525]">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M19 12H5m6-6l-6 6 6 6"/></svg>
                     Kembali ke Beranda
                 </a>
             </div>
         </div>
-    </div>
+    </main>
 </body>
 </html>

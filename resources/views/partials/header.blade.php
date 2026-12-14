@@ -1,191 +1,91 @@
 <!-- ================= HEADER ================= -->
-<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-
-        <!-- KIRI: LOGO -->
-        <a href="/" class="flex items-center order-1">
-            <img src="{{ asset('logo.png') }}" class="h-10 w-auto" alt="Logo">
+<header class="fixed inset-x-0 top-0 z-50 border-b border-[#E5E5E5] bg-white">
+    <div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 lg:px-8">
+        <a href="{{ url('/') }}" class="flex items-center gap-3" aria-label="Gravity Studio Beranda">
+            <img src="{{ asset('logo.png') }}" class="h-10 w-auto" alt="Logo Gravity Studio">
+            <span class="hidden text-[14px] font-semibold tracking-[0.01em] text-[#252525] sm:inline">Gravity Studio</span>
         </a>
 
-        <!-- TENGAH: MENU DESKTOP -->
-        <nav class="hidden md:flex justify-center space-x-10 text-sm font-semibold text-gray-600 order-2">
-            <a href="/" class="hover:text-indigo-600 transition">Beranda</a>
-            <a href="{{ route('packages.index') }}" class="hover:text-indigo-600 transition">Paket</a>
-            <a href="{{ route('galeri') }}" class="hover:text-indigo-600 transition">Galeri</a>
-            <a href="/#tracking" class="hover:text-indigo-600 transition">Lacak Reservasi</a>
-            <a href="https://wa.me/62xxxxxxxx" class="hover:text-indigo-600 transition">Hubungi</a>
+        <nav class="hidden items-center gap-8 text-[13px] font-medium text-[#777777] lg:flex" aria-label="Navigasi utama">
+            <a class="border-b border-[#252525] pb-1 text-[#252525]" href="{{ url('/') }}">Beranda</a>
+            <a class="border-b border-transparent pb-1 transition hover:border-[#777777] hover:text-[#252525]" href="{{ route('packages.index') }}">Paket</a>
+            <a class="border-b border-transparent pb-1 transition hover:border-[#777777] hover:text-[#252525]" href="{{ route('galeri') }}">Galeri</a>
+            <a class="border-b border-transparent pb-1 transition hover:border-[#777777] hover:text-[#252525]" href="{{ url('/#tracking') }}">Lacak Reservasi</a>
+            <a class="border-b border-transparent pb-1 transition hover:border-[#777777] hover:text-[#252525]" href="https://wa.me/6285265421321" target="_blank">Hubungi</a>
         </nav>
 
-        <!-- KANAN: PROFIL + TOGGLE MOBILE -->
-        <div class="flex items-center gap-4 order-3">
-
+        <div class="flex items-center gap-3">
             @auth
-            <!-- PROFIL DESKTOP -->
-            <div class="relative hidden md:block">
-                <button id="profile-toggle"
-                        class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600
-                               flex items-center justify-center hover:bg-indigo-200 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M5.121 17.804A9 9 0 1118.879 6.196M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                </button>
+                <div class="relative hidden lg:block">
+                    <button id="profile-toggle" type="button" class="flex h-10 w-10 items-center justify-center border border-[#E5E5E5] text-[#252525] transition hover:bg-[#F5F5F5]" aria-label="Menu akun">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                        </svg>
+                    </button>
 
-                <!-- DROPDOWN DESKTOP -->
-                <div id="profile-menu" class="hidden absolute right-0 mt-3 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 z-50 overflow-hidden">
-                    <div class="px-4 py-3 border-b border-gray-50 bg-gray-50/50 mb-1">
-                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Akun Saya</p>
-                        <p class="text-sm font-bold text-gray-800 truncate">{{ Auth::user()->name }}</p>
-                    </div>
-
-                    <div class="p-1">
-                        <a href="{{ route('reservations.index') }}" class="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition group">
-                            <div class="p-2 bg-gray-100 rounded-lg group-hover:bg-white transition">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                                </svg>
-                            </div>
-                            <span class="font-semibold">Riwayat Reservasi</span>
-                        </a>
-
-                        <a href="{{ route('profile.show') }}" class="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition group">
-                            <div class="p-2 bg-gray-100 rounded-lg group-hover:bg-white transition">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                                </svg>
-                            </div>
-                            <span class="font-semibold">Profil Saya</span>
-                        </a>
-
+                    <div id="profile-menu" class="absolute right-0 mt-3 hidden w-56 border border-[#E5E5E5] bg-white p-2 shadow-lg">
+                        <div class="border-b border-[#E5E5E5] px-3 py-3">
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#777777]">Akun Saya</p>
+                            <p class="mt-1 truncate text-sm font-semibold text-[#252525]">{{ Auth::user()->name }}</p>
+                        </div>
+                        <a href="{{ route('reservations.index') }}" class="mt-1 block px-3 py-3 text-sm text-[#555555] hover:bg-[#F5F5F5]">Riwayat Reservasi</a>
+                        <a href="{{ route('profile.show') }}" class="block px-3 py-3 text-sm text-[#555555] hover:bg-[#F5F5F5]">Profil Saya</a>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
-                            <button type="submit" class="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-red-500 rounded-xl hover:bg-red-50 transition group">
-                                <div class="p-2 bg-red-50 rounded-lg group-hover:bg-white transition">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                                    </svg>
-                                </div>
-                                <span class="font-semibold">Logout</span>
-                            </button>
+                            <button type="submit" class="w-full px-3 py-3 text-left text-sm text-[#777777] hover:bg-[#F5F5F5]">Logout</button>
                         </form>
                     </div>
                 </div>
-            </div>
             @endauth
 
             @guest
-            <!-- TOMBOL MASUK (GUEST) -->
-            <a href="{{ route('login') }}"
-               class="hidden md:block px-6 py-2.5 rounded-full bg-indigo-600 text-white text-sm font-bold
-                      hover:bg-indigo-700 transition shadow-lg shadow-indigo-200">
-                Masuk
-            </a>
+                <a href="{{ route('login') }}" class="hidden border border-[#252525] px-5 py-2.5 text-[13px] font-semibold text-[#252525] transition hover:bg-[#252525] hover:text-white lg:inline-flex">Masuk</a>
             @endguest
 
-            <!-- TOGGLE MOBILE -->
-            <button id="mobile-toggle" class="md:hidden w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-lg transition">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            <button id="mobile-toggle" type="button" class="flex h-10 w-10 items-center justify-center text-[#252525] lg:hidden" aria-label="Buka menu">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-width="1.6" d="M4 7h16M4 12h16M4 17h16"/>
                 </svg>
             </button>
         </div>
     </div>
 
     <!-- MOBILE DROPDOWN -->
-    <div id="mobile-dropdown" class="hidden absolute right-0 mt-3 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 z-50 overflow-hidden top-full">
-        <div class="p-1">
-            <a href="/" class="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition group">
-                <div class="p-2 bg-gray-100 rounded-lg group-hover:bg-white transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-                    </svg>
-                </div>
+    <div id="mobile-dropdown" class="absolute right-0 top-full z-50 mt-2 hidden w-full max-w-xs overflow-hidden border border-[#E5E5E5] bg-white">
+        <div class="p-4">
+            <a href="{{ url('/') }}" class="flex items-center gap-3 px-3 py-2.5 text-sm text-[#252525] hover:bg-[#F5F5F5]">
                 <span class="font-semibold">Beranda</span>
             </a>
 
-            <a href="{{ route('packages.index') }}" class="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition group">
-                <div class="p-2 bg-gray-100 rounded-lg group-hover:bg-white transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                </div>
+            <a href="{{ route('packages.index') }}" class="flex items-center gap-3 px-3 py-2.5 text-sm text-[#252525] hover:bg-[#F5F5F5]">
                 <span class="font-semibold">Paket</span>
             </a>
 
-            <a href="{{ route('galeri') }}" class="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition group">
-                <div class="p-2 bg-gray-100 rounded-lg group-hover:bg-white transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                </div>
+            <a href="{{ route('galeri') }}" class="flex items-center gap-3 px-3 py-2.5 text-sm text-[#252525] hover:bg-[#F5F5F5]">
                 <span class="font-semibold">Galeri</span>
             </a>
 
-            <a href="/#tracking" class="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition group">
-                <div class="p-2 bg-gray-100 rounded-lg group-hover:bg-white transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
-                </div>
+            <a href="{{ url('/#tracking') }}" class="flex items-center gap-3 px-3 py-2.5 text-sm text-[#252525] hover:bg-[#F5F5F5]">
                 <span class="font-semibold">Lacak Reservasi</span>
             </a>
 
-            <a href="https://wa.me/6285265421321" class="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition group">
-                <div class="p-2 bg-gray-100 rounded-lg group-hover:bg-white transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                    </svg>
-                </div>
+            <a href="https://wa.me/6285265421321" target="_blank" class="flex items-center gap-3 px-3 py-2.5 text-sm text-[#252525] hover:bg-[#F5F5F5]">
                 <span class="font-semibold">Hubungi</span>
             </a>
 
             @auth
-            <div class="border-t border-gray-100 my-1"></div>
-
-            <a href="{{ route('reservations.index') }}" class="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition group">
-                <div class="p-2 bg-gray-100 rounded-lg group-hover:bg-white transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                    </svg>
-                </div>
-                <span class="font-semibold">Riwayat Reservasi</span>
-            </a>
-
-            <a href="{{ route('profile.show') }}" class="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-600 rounded-xl hover:bg-indigo-50 hover:text-indigo-600 transition group">
-                <div class="p-2 bg-gray-100 rounded-lg group-hover:bg-white transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                    </svg>
-                </div>
-                <span class="font-semibold">Profil Saya</span>
-            </a>
-
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-red-500 rounded-xl hover:bg-red-50 transition group">
-                    <div class="p-2 bg-red-50 rounded-lg group-hover:bg-white transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                        </svg>
-                    </div>
-                    <span class="font-semibold">Logout</span>
-                </button>
-            </form>
+                <div class="my-2 border-t border-[#E5E5E5]"></div>
+                <a href="{{ route('reservations.index') }}" class="block px-3 py-2.5 text-sm text-[#252525] hover:bg-[#F5F5F5]">Riwayat Reservasi</a>
+                <a href="{{ route('profile.show') }}" class="block px-3 py-2.5 text-sm text-[#252525] hover:bg-[#F5F5F5]">Profil Saya</a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="w-full px-3 py-2.5 text-left text-sm text-[#777777] hover:bg-[#F5F5F5]">Logout</button>
+                </form>
             @endauth
-            @guest
-            <div class="border-t border-gray-100 my-1"></div>
 
-            <a href="{{ route('login') }}" class="flex items-center gap-3 px-3 py-2.5 text-sm text-indigo-600 rounded-xl hover:bg-indigo-50 transition group">
-                <div class="p-2 bg-indigo-50 rounded-lg group-hover:bg-white transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                    </svg>
-                </div>
-                <span class="font-semibold">Masuk</span>
-            </a>
+            @guest
+                <div class="my-2 border-t border-[#E5E5E5]"></div>
+                <a href="{{ route('login') }}" class="mt-2 block bg-[#252525] px-3 py-3 text-center text-sm font-semibold text-white">Masuk</a>
             @endguest
         </div>
     </div>
@@ -199,36 +99,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const profileToggle = document.getElementById('profile-toggle');
     const profileMenu = document.getElementById('profile-menu');
 
-    if (mobileToggle) {
-        mobileToggle.addEventListener('click', () => {
-            mobileDropdown.classList.toggle('hidden');
-        });
-    }
+    mobileToggle?.addEventListener('click', () => mobileDropdown?.classList.toggle('hidden'));
+    profileToggle?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        profileMenu?.classList.toggle('hidden');
+    });
 
-    if (profileToggle) {
-        profileToggle.addEventListener('click', () => {
-            profileMenu.classList.toggle('hidden');
-        });
-    }
-
-    document.addEventListener('click', (e) => {
-        if (profileMenu && !profileToggle.contains(e.target) && !profileMenu.contains(e.target)) {
+    document.addEventListener('click', (event) => {
+        if (profileMenu && profileToggle && !profileToggle.contains(event.target) && !profileMenu.contains(event.target)) {
             profileMenu.classList.add('hidden');
         }
-        if (mobileDropdown && !mobileToggle.contains(e.target) && !mobileDropdown.contains(e.target)) {
+        if (mobileDropdown && mobileToggle && !mobileToggle.contains(event.target) && !mobileDropdown.contains(event.target)) {
             mobileDropdown.classList.add('hidden');
         }
     });
 });
-</script>
-
-<script>
-function handleReservation() {
-    @auth
-        window.location.href = '{{ route("reservations.create") }}';
-    @else
-        alert('Silakan login terlebih dahulu untuk melakukan reservasi.');
-        window.location.href = '{{ route("login") }}';
-    @endauth
-}
 </script>

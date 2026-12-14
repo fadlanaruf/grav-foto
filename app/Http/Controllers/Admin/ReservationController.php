@@ -55,7 +55,7 @@ class ReservationController extends Controller
     {
         $reservation->load(['user', 'photoPackage', 'reservationStatus', 'approver', 'album']);
         $statuses = ReservationStatus::orderBy('order')->get();
-        
+
         return view('admin.reservations.show', compact('reservation', 'statuses'));
     }
 
@@ -122,5 +122,27 @@ class ReservationController extends Controller
         $reservation->delete();
 
         return back()->with('success', 'Data reservasi berhasil dihapus.');
+    }
+
+    // Update jadwal sesi reservasi
+    public function updateSchedule(Request $request, Reservation $reservation)
+    {
+        $validated = $request->validate([
+            'photo_date' => 'required|date|after:today',
+            'photo_time' => 'required|date_format:H:i',
+        ], [
+            'photo_date.required' => 'Tanggal sesi wajib dipilih.',
+            'photo_date.date' => 'Format tanggal sesi tidak valid.',
+            'photo_date.after' => 'Tanggal sesi harus setelah hari ini.',
+            'photo_time.required' => 'Waktu sesi wajib dipilih.',
+            'photo_time.date_format' => 'Format waktu sesi tidak valid.',
+        ]);
+
+        $reservation->update([
+            'photo_date' => $validated['photo_date'],
+            'photo_time' => $validated['photo_time'],
+        ]);
+
+        return back()->with('success', 'Jadwal sesi berhasil diperbarui.');
     }
 }

@@ -7,8 +7,8 @@
     @vite('resources/css/app.css')
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
             letter-spacing: -0.01em;
         }
         .section-label {
@@ -83,6 +83,29 @@
                                     <p class="text-base font-extrabold">{{ $reservation->photo_date->locale('id')->translatedFormat('l, d M Y') }}</p>
                                 </div>
                                 <p class="text-sm font-bold text-gray-500 mt-1 pl-7">{{ date('H:i', strtotime($reservation->photo_time)) }} WIB ({{ $reservation->number_of_people }} Orang)</p>
+                                <details id="schedule-editor" class="mt-4 border border-gray-100 rounded-2xl bg-white">
+                                    <summary class="cursor-pointer list-none px-5 py-4 flex items-center justify-between text-sm font-black text-indigo-600 hover:bg-indigo-50/40 rounded-2xl"><span>Ubah Jadwal Sesi</span><span aria-hidden="true">⌄</span></summary>
+                                    <form action="{{ route('admin.reservations.updateSchedule', $reservation) }}" method="POST" class="border-t border-gray-100 p-5">
+                                        @csrf
+                                        <p class="text-xs text-gray-400 font-medium mb-5">Periksa jadwal baru sebelum menyimpan.</p>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                            <div>
+                                                <label for="photo_date" class="section-label">Tanggal Sesi</label>
+                                                <input type="date" id="photo_date" name="photo_date" value="{{ old('photo_date', $reservation->photo_date->format('Y-m-d')) }}" min="{{ date('Y-m-d', strtotime('+1 day')) }}" required class="w-full px-4 py-3 bg-gray-50 border {{ $errors->has('photo_date') ? 'border-red-400' : 'border-gray-100' }} rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-bold text-sm text-gray-700">
+                                                @error('photo_date')<p class="mt-2 text-xs font-bold text-red-600">{{ $message }}</p>@enderror
+                                            </div>
+                                            <div>
+                                                <label for="photo_time" class="section-label">Waktu Sesi</label>
+                                                <input type="time" id="photo_time" name="photo_time" value="{{ old('photo_time', date('H:i', strtotime($reservation->photo_time))) }}" required class="w-full px-4 py-3 bg-gray-50 border {{ $errors->has('photo_time') ? 'border-red-400' : 'border-gray-100' }} rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-bold text-sm text-gray-700">
+                                                @error('photo_time')<p class="mt-2 text-xs font-bold text-red-600">{{ $message }}</p>@enderror
+                                            </div>
+                                        </div>
+                                        <div class="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
+                                            <button type="button" id="cancel-schedule" class="px-6 py-3 border border-gray-200 text-gray-500 rounded-xl hover:bg-gray-50 font-bold text-xs uppercase tracking-widest">Batal</button>
+                                            <button type="submit" data-schedule-submit class="px-6 py-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 font-bold text-xs uppercase tracking-widest">Simpan Perubahan</button>
+                                        </div>
+                                    </form>
+                                </details>
                             </div>
 
                             <div class="md:col-span-2">
@@ -107,7 +130,7 @@
                                         <p class="text-xs font-bold text-indigo-600 uppercase tracking-widest mt-1">
                                             @php $cat = strtolower($reservation->photoPackage->category); @endphp
                                             @if($cat == 'wedding')
-                                                Wedding Service — 
+                                                Wedding Service —
                                                 @switch($reservation->subcategory)
                                                     @case('prewedding') Pre-Wedding @break
                                                     @case('akad') Akad Nikah @break
@@ -143,7 +166,7 @@
                         </div>
                         <form action="{{ route('admin.reservations.updateNotes', $reservation) }}" method="POST">
                             @csrf
-                            <textarea name="admin_notes" rows="4" 
+                            <textarea name="admin_notes" rows="4"
                                       placeholder="Tulis instruksi fotografer atau catatan khusus di sini..."
                                       class="w-full px-5 py-4 bg-gray-50 border border-gray-100 rounded-2xl focus:ring-2 focus:ring-indigo-500 transition-all outline-none font-medium text-sm text-gray-700 mb-4">{{ $reservation->admin_notes }}</textarea>
                             <button type="submit" class="px-8 py-3 bg-gray-900 text-white rounded-xl hover:bg-black transition-all font-bold text-xs uppercase tracking-widest shadow-lg shadow-gray-200 active:scale-95">
@@ -185,7 +208,7 @@
                     <div class="bg-white rounded-4xl border border-gray-100 shadow-sm p-8">
                         <span class="section-label">Finance Control</span>
                         <h3 class="text-xl font-black text-gray-900 mb-6">Payment Status</h3>
-                        
+
                         <div class="space-y-4 mb-6 p-4 bg-gray-50 rounded-2xl border border-gray-100">
                             <div>
                                 <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Metode Pembayaran</p>
@@ -216,7 +239,7 @@
                                 <p class="text-[10px] text-amber-700 font-bold uppercase tracking-tight">Belum Ada Bukti</p>
                             </div>
                         @endif
-                        
+
                         <form action="{{ route('admin.reservations.updatePayment', $reservation) }}" method="POST">
                             @csrf
                             <div class="space-y-3">
@@ -254,5 +277,31 @@
             </div>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const editor = document.getElementById('schedule-editor');
+            const dateInput = document.getElementById('photo_date');
+            const timeInput = document.getElementById('photo_time');
+            const cancelButton = document.getElementById('cancel-schedule');
+
+            const originalDate = @json($reservation->photo_date->format('Y-m-d'));
+            const originalTime = @json(date('H:i', strtotime($reservation->photo_time)));
+
+            cancelButton?.addEventListener('click', function () {
+                dateInput.value = originalDate;
+                timeInput.value = originalTime;
+                if (editor) editor.open = false;
+            });
+
+            editor?.querySelector('form')?.addEventListener('submit', function () {
+                const button = this.querySelector('[data-schedule-submit]');
+                if (button) {
+                    button.disabled = true;
+                    button.textContent = 'Memproses...';
+                }
+            });
+        });
+    </script>
 </body>
 </html>
